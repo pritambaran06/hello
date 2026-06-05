@@ -1,135 +1,451 @@
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
 
-        body {
-            background: linear-gradient(135deg, #fed6e3 0%, #a8c1ef 100%);
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            overflow: hidden;
-        }
+:root {
+    --bg-primary: #0a0416;
+    --bg-secondary: #160a2b;
+    --color-primary: #ff4a75;
+    --color-primary-glow: rgba(255, 74, 117, 0.4);
+    --color-secondary: #ffd700;
+    --color-secondary-glow: rgba(255, 215, 0, 0.4);
+    --text-main: #f3f0f7;
+    --text-muted: #aaa3b5;
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-glow: rgba(147, 51, 234, 0.15);
+}
 
-        .card {
-            background: rgba(255, 255, 255, 0.85);
-            padding: 3rem;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-            text-align: center;
-            backdrop-filter: blur(10px);
-            max-width: 450px;
-            width: 90%;
-            animation: popIn 1s ease-out;
-            position: relative;
-            z-index: 2;
-        }
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
 
-        h1 {
-            color: #ff4a75;
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
-        }
+/* Base Styles */
+body {
+    background: radial-gradient(circle at 50% 50%, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--text-main);
+    min-height: 100vh;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
 
-        p {
-            color: #555;
-            font-size: 1.1rem;
-            line-height: 1.6;
-            margin-bottom: 2rem;
-        }
+body.card-page {
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1.5rem;
+}
 
-        /* --- Birthday Cake Animation --- */
-        .cake {
-            width: 120px;
-            height: 90px;
-            background: #f4c2c2;
-            margin: 2rem auto;
-            position: relative;
-            border-radius: 10px 10px 0 0;
-            box-shadow: inset 0 -15px 0 #f09393;
-        }
+body.scrollable-page {
+    overflow-x: hidden;
+    overflow-y: auto;
+}
 
-        .cake::before {
-            content: "";
-            position: absolute;
-            width: 120px;
-            height: 15px;
-            background: #6d4c41;
-            top: 30px;
-            left: 0;
-        }
+/* Background canvas/elements */
+#background-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
 
-        .candle {
-            width: 10px;
-            height: 35px;
-            background: linear-gradient(to right, #e0e0e0, #ffffff);
-            position: absolute;
-            top: -35px;
-            left: 55px;
-            border-radius: 3px 3px 0 0;
-        }
+/* Glassmorphic Card Container */
+.card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    padding: 3rem 2.5rem;
+    border-radius: 24px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), inset 0 0 20px var(--glass-glow);
+    text-align: center;
+    max-width: 480px;
+    width: 100%;
+    animation: popIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    z-index: 2;
+}
 
-        .flame {
-            width: 12px;
-            height: 20px;
-            background: #ff9800;
-            border-radius: 50% 50% 20% 20%;
-            position: absolute;
-            top: -22px;
-            left: -1px;
-            animation: flicker 0.6s ease-in-out infinite alternate;
-            box-shadow: 0 0 10px #ff9800, 0 0 20px #ff5722;
-        }
+/* Headings & Typography */
+h1, h2, h3, h4 {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+}
 
-        /* --- Confetti Effect --- */
-        .confetti {
-            position: absolute;
-            width: 10px;
-            height: 10px;
-            background-color: #f2d74e;
-            position: absolute;
-            animation: confettiFall 4s linear infinite;
-            top: -10px;
-            z-index: 1;
-        }
+.glow-text {
+    background: linear-gradient(135deg, #fff 30%, var(--color-primary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 30px var(--color-primary-glow);
+}
 
-        /* --- Animations --- */
-        @keyframes popIn {
-            0% {
-                transform: scale(0.8);
-                opacity: 0;
-            }
+.gradient-title {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin-bottom: 1.2rem;
+}
 
-            100% {
-                transform: scale(1);
-                opacity: 1;
-            }
-        }
+p {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    font-weight: 400;
+}
 
-        @keyframes flicker {
-            0% {
-                transform: scale(1);
-                rotate: -2deg;
-            }
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 0.9rem 2.2rem;
+    font-size: 1rem;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    color: #fff;
+    background: linear-gradient(135deg, var(--color-primary) 0%, #e0325d 100%);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    box-shadow: 0 8px 20px var(--color-primary-glow);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
 
-            100% {
-                transform: scale(1.1);
-                rotate: 2deg;
-            }
-        }
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-primary) 100%);
+    opacity: 0;
+    z-index: -1;
+    transition: opacity 0.4s ease;
+}
 
-        @keyframes confettiFall {
-            0% {
-                transform: translateY(0) rotate(0deg);
-                opacity: 1;
-            }
+.btn:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 12px 25px rgba(255, 74, 117, 0.6), 0 0 15px var(--color-primary-glow);
+}
 
-            100% {
-                transform: translateY(100vh) rotate(720deg);
-                opacity: 0;
-            }
-        }
+.btn:hover::before {
+    opacity: 1;
+}
+
+.btn:active {
+    transform: translateY(-1px);
+}
+
+/* Scroll Journey Elements */
+.journey-container {
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 4rem 1.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+.scroll-section {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 1s cubic-bezier(0.21, 1.02, 0.43, 1.01);
+    margin-bottom: 6rem;
+    text-align: center;
+}
+
+.scroll-section.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.scroll-section.hero {
+    margin-top: 15vh;
+}
+
+.scroll-section p {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    color: var(--text-main);
+}
+
+.scroll-section h4 { font-size: 1.4rem; color: var(--color-secondary); margin-top: 2rem; }
+.scroll-section h3 { font-size: 1.7rem; color: var(--color-primary); }
+.scroll-section h2 { font-size: 2.2rem; color: #b05cff; text-shadow: 0 0 15px rgba(176, 92, 255, 0.4); }
+.scroll-section h1 { font-size: 2.8rem; margin: 1.5rem 0; font-weight: 800; }
+
+/* Interactive Image Container */
+.photo-frame {
+    display: inline-block;
+    background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.02) 100%);
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 1rem;
+    border-radius: 20px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+    margin: 2rem 0;
+    transition: transform 0.5s ease;
+}
+
+.photo-frame:hover {
+    transform: rotate(2deg) scale(1.03);
+}
+
+.photo-frame img {
+    border-radius: 12px;
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* Custom Modal Dialog */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(8, 3, 18, 0.85);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.modal-box {
+    max-width: 400px;
+    width: 90%;
+    background: rgba(20, 10, 35, 0.9);
+    border: 1px solid rgba(255, 74, 117, 0.25);
+    border-radius: 24px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(255, 74, 117, 0.15);
+    transform: scale(0.8);
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.modal-overlay.active .modal-box {
+    transform: scale(1);
+}
+
+.modal-box h2 {
+    color: var(--color-primary);
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+}
+
+.modal-box p {
+    color: var(--text-main);
+    margin-bottom: 1.8rem;
+}
+
+/* Music Control Widget */
+.music-widget {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 10;
+    background: rgba(20, 10, 35, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    padding: 0.6rem 1.2rem;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.music-widget:hover {
+    transform: translateY(-3px);
+    border-color: var(--color-primary);
+    box-shadow: 0 10px 25px var(--color-primary-glow);
+}
+
+.music-icon {
+    width: 32px;
+    height: 32px;
+    background: var(--color-primary);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    font-size: 0.9rem;
+    position: relative;
+}
+
+.music-waves {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 14px;
+}
+
+.wave-bar {
+    width: 3px;
+    height: 4px;
+    background-color: var(--text-main);
+    border-radius: 2px;
+    transition: height 0.2s ease;
+}
+
+.music-widget.playing .wave-bar {
+    animation: bounceWave 0.8s ease-in-out infinite alternate;
+}
+
+.music-widget.playing .wave-bar:nth-child(2) { animation-delay: 0.15s; }
+.music-widget.playing .wave-bar:nth-child(3) { animation-delay: 0.3s; }
+.music-widget.playing .wave-bar:nth-child(4) { animation-delay: 0.45s; }
+
+/* Cake CSS (Sleek vector mockup) */
+.cake-container {
+    margin: 2.5rem auto 1.5rem;
+    width: 150px;
+    height: 120px;
+    position: relative;
+    cursor: pointer;
+}
+
+.cake {
+    position: absolute;
+    bottom: 0;
+    width: 150px;
+    height: 90px;
+    background: linear-gradient(to bottom, #ff9fb4, #e8708c);
+    border-radius: 12px 12px 0 0;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+/* Frosting drip */
+.cake::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 150px;
+    height: 20px;
+    background: #6d4c41; /* Chocolate drip layer */
+    border-radius: 12px 12px 0 0;
+    clip-path: polygon(0% 0%, 100% 0%, 100% 70%, 90% 100%, 80% 65%, 70% 90%, 60% 70%, 50% 100%, 40% 70%, 30% 90%, 20% 65%, 10% 100%, 0% 70%);
+}
+
+.cake-middle {
+    position: absolute;
+    top: 40px;
+    width: 150px;
+    height: 10px;
+    background: #fff;
+    opacity: 0.6;
+}
+
+.candle {
+    width: 8px;
+    height: 35px;
+    background: repeating-linear-gradient(45deg, #ffd700, #ffd700 5px, #ffffff 5px, #ffffff 10px);
+    position: absolute;
+    top: -33px;
+    left: 71px;
+    border-radius: 3px 3px 0 0;
+    transform-origin: bottom center;
+    transition: transform 0.5s ease;
+}
+
+.flame {
+    width: 14px;
+    height: 22px;
+    background: radial-gradient(circle at center, #ffd700, #ff8c00 50%, transparent 100%);
+    border-radius: 50% 50% 20% 20%;
+    position: absolute;
+    top: -24px;
+    left: -3px;
+    animation: flicker 0.6s ease-in-out infinite alternate;
+    box-shadow: 0 0 10px #ffd700, 0 0 20px #ff8c00;
+    transition: all 0.3s ease;
+}
+
+.flame.extinguished {
+    transform: scale(0);
+    opacity: 0;
+    animation: none;
+}
+
+.smoke {
+    position: absolute;
+    top: -35px;
+    left: 71px;
+    width: 6px;
+    height: 6px;
+    background: rgba(255,255,255,0.4);
+    border-radius: 50%;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.smoke.active {
+    animation: riseSmoke 1.5s ease-out forwards;
+}
+
+/* Animations */
+@keyframes popIn {
+    0% { transform: scale(0.9); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes flicker {
+    0% { transform: scale(1) rotate(-1deg); }
+    100% { transform: scale(1.1) rotate(1deg); }
+}
+
+@keyframes bounceWave {
+    0% { height: 4px; }
+    100% { height: 16px; }
+}
+
+@keyframes riseSmoke {
+    0% { transform: translateY(0) scale(1); opacity: 0.6; filter: blur(1px); }
+    50% { transform: translateY(-20px) translateX(5px) scale(2); opacity: 0.3; filter: blur(2px); }
+    100% { transform: translateY(-40px) translateX(-5px) scale(3); opacity: 0; filter: blur(4px); }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 480px) {
+    .card {
+        padding: 2rem 1.5rem;
+    }
+    .scroll-section h1 {
+        font-size: 2.2rem;
+    }
+    .scroll-section h2 {
+        font-size: 1.8rem;
+    }
+    .btn {
+        width: 100%;
+        text-align: center;
+    }
+    .music-widget {
+        bottom: 1rem;
+        right: 1rem;
+    }
+}

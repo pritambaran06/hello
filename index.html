@@ -1,29 +1,181 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta name="description" content="A special, interactive glassmorphic birthday greeting card journey for Hrishpita!">
+    <title>Happy Birthday Hrishpita! 🎂</title>
+    <link rel="stylesheet" href="style.css">
 </head>
+<body class="scrollable-page">
 
-<body>
+    <!-- Glowing Background Particles Canvas -->
+    <canvas id="background-canvas"></canvas>
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <p>Kire Beda, Kemon asos?!</p>
-    <p style="color: red;">Ajke naki tor Jonmodin!</p>
-    <p>Nicher button day click kor!</p>
-    <button onclick="alert('Happy Birthday, Hrishpita!')">Eikhane chap deee!</button>
-    <h4>Eibar ektu niche jaaa</h4><br>
-    <h3>aro nicheee</h3><br>
-    <h2>Aro Aroooooooo</h2><br>
-    <h1>Arektuuuuu!!!!!</h1>
-    <img src="Birthday wish.png" alt="Its your birthday, Hrishpita!" width="500">
-    <h1><a href="page2.html">Ehon ene Click kor</a></h1><br>
-    <h1>By the way, valo thak sarajibon. Happy thak. ar academic life a onk beshi sofol ho. Shuvo jonmodin again and
-        again</h1>
-    <h1>And yeah, be happy always and keep smiling</h1>
+    <!-- Interactive Story Journey -->
+    <div class="journey-container">
+        
+        <!-- Section 1: Introduction -->
+        <section class="scroll-section hero active">
+            <p class="glow-text" style="font-size: 1.8rem; font-weight: 700; margin-bottom: 0.5rem;">Kire Beda, Kemon asos?!</p>
+            <p style="color: var(--color-primary); font-size: 1.5rem; font-weight: 600; margin-bottom: 1.5rem;">Ajke naki tor Jonmodin!</p>
+            <p style="margin-bottom: 2rem;">Nicher button day click kor!</p>
+            <button class="btn" id="wish-btn">Eikhane chap deee!</button>
+        </section>
+
+        <!-- Section 2: Instruction to scroll -->
+        <section class="scroll-section">
+            <h4>Eibar ektu niche jaaa 👇</h4>
+        </section>
+
+        <!-- Section 3: Scroll further -->
+        <section class="scroll-section">
+            <h3>aro nicheee ✨</h3>
+        </section>
+
+        <!-- Section 4: Keep scrolling -->
+        <section class="scroll-section">
+            <h2>Aro Aroooooooo 💖</h2>
+        </section>
+
+        <!-- Section 5: Almost there -->
+        <section class="scroll-section">
+            <h1 class="glow-text">Arektuuuuu!!!!! 🚀</h1>
+        </section>
+
+        <!-- Section 6: Image Reveal & Navigation -->
+        <section class="scroll-section">
+            <div class="photo-frame">
+                <img src="Birthday wish.png" alt="Its your birthday, Hrishpita!" width="500">
+            </div>
+            <div style="margin-top: 2rem;">
+                <a href="page2.html" class="btn">Ehon ene Click kor 🎈</a>
+            </div>
+        </section>
+
+        <!-- Section 7: Warm Wishes -->
+        <section class="scroll-section" style="margin-bottom: 10vh;">
+            <h3 style="font-weight: 500; font-size: 1.4rem; line-height: 1.7; color: var(--text-main); margin-bottom: 1.5rem;">
+                By the way, valo thak sarajibon. Happy thak. ar academic life a onk beshi sofol ho. Shuvo jonmodin again and again.
+            </h3>
+            <h3 style="font-weight: 600; font-size: 1.6rem; line-height: 1.7; color: var(--color-secondary);">
+                And yeah, be happy always and keep smiling! 😊
+            </h3>
+        </section>
+        
+    </div>
+
+    <!-- Custom Beautiful Modal Overlay -->
+    <div class="modal-overlay" id="custom-modal">
+        <div class="modal-box">
+            <div style="font-size: 0.9rem; font-weight: 700; color: var(--color-secondary); margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 2px;">7th June 🎈</div>
+            <h2>Happy Birthday Hrishpita! 🎉</h2>
+            <p>Mone rakhis, you are awesome and you can achieve whatever you set your mind to! Have a fantastic day ahead! 🎂✨</p>
+            <button class="btn" id="modal-close-btn" style="padding: 0.7rem 1.8rem; font-size: 0.95rem;">Dhonnobad! ❤️</button>
+        </div>
+    </div>
+
+    <!-- Scroll Reveal & Particle Script -->
+    <script>
+        // Custom Modal Logic
+        const wishBtn = document.getElementById('wish-btn');
+        const modalCloseBtn = document.getElementById('modal-close-btn');
+        const customModal = document.getElementById('custom-modal');
+
+        wishBtn.addEventListener('click', () => {
+            customModal.classList.add('active');
+        });
+
+        modalCloseBtn.addEventListener('click', () => {
+            customModal.classList.remove('active');
+        });
+
+        // Close modal when clicking outside the box
+        customModal.addEventListener('click', (e) => {
+            if (e.target === customModal) {
+                customModal.classList.remove('active');
+            }
+        });
+
+        // Intersection Observer for Scroll Reveal
+        const sections = document.querySelectorAll('.scroll-section');
+        const observerOptions = {
+            root: null,
+            threshold: 0.15,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => {
+            revealObserver.observe(section);
+        });
+
+        // Particle Canvas Animation
+        const canvas = document.getElementById('background-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.reset();
+                // Randomize starting y to spread them across the screen initially
+                this.y = Math.random() * canvas.height;
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = canvas.height + Math.random() * 80;
+                this.size = Math.random() * 3 + 1.2;
+                this.speedY = Math.random() * 0.8 + 0.4;
+                this.speedX = Math.random() * 0.4 - 0.2;
+                this.opacity = Math.random() * 0.4 + 0.2;
+                // Soft pinks and golds
+                this.color = Math.random() > 0.5 ? '255, 74, 117' : '255, 215, 0';
+            }
+            update() {
+                this.y -= this.speedY;
+                this.x += this.speedX;
+                if (this.y < -20) {
+                    this.reset();
+                }
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(${this.color}, ${this.opacity})`;
+                ctx.fill();
+            }
+        }
+
+        // Generate particles
+        const particleCount = Math.min(window.innerWidth / 20, 70); // scales with screen size
+        for (let i = 0; i < particleCount; i++) {
+            particles.push(new Particle());
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+    </script>
 
 </body>
-
 </html>
