@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<audio autoplay loop preload="auto">
+        <source src="Birthday_wish.mp3" type="audio/mpeg">
+</audio>
+    <!-- Confetti elements generated dynamically via script below -->
+    <div id="confetti-container"></div>
+
+    <div class="card">
+        <div class="cake">
+            <div class="candle">
+                <div class="flame"></div>
+            </div>
+        </div>
+        <h1>Happy Birthday Hrishpita! 🎂</h1>
+        <p>Mone shahosh rakh, you can do anything you want. Just achive them and show everyone je tui ki ki paros. May this year bring you endless joy and success!</p>
+    </div>
+
+    <script>
+        // Script to generate random confetti pieces
+        const container = document.getElementById('confetti-container');
+        const colors = ['#ff4a75', '#ff9800', '#2196f3', '#4caf50', '#e91e63', '#9c27b0', '#fec107'];
+
+        for (let i = 0; i < 50; i++) {
+            const confetti = document.createElement('div');
+            confetti.classList.add('confetti');
+            
+            // Randomize position, delay, and colors
+            confetti.style.left = Math.random() * 100 + 'vw';
+            confetti.style.animationDelay = Math.random() * 4 + 's';
+            confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            confetti.style.transform = `scale(${Math.random() * 0.5 + 0.5})`;
+            
+            // Randomize speed
+            confetti.style.animationDuration = Math.random() * 3 + 2 + 's';
+
+            container.appendChild(confetti);
+        }
+    </script>
+</body>
+</html>
